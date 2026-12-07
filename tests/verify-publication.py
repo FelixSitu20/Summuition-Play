@@ -9,7 +9,7 @@ from urllib.parse import urljoin, urlsplit
 root = Path(__file__).resolve().parents[1] / 'guest'
 base = 'https://felixsitu20.github.io/Summuition-Play/'
 # Fail closed until the publisher pins the completed, reviewed test manifest.
-EXPECTED_MANIFEST_SHA256 = 'aecf34716d3d309f847dd122b4a69e75ebc596a88a0c49f54929524d7da388e2'
+EXPECTED_MANIFEST_SHA256 = '48c3dfee3440e533bbd1c00a658faaa5d5c3f4b05182401f77cf80645860cc2c'
 manifest_bytes = (root / 'publication-manifest.json').read_bytes()
 assert hashlib.sha256(manifest_bytes).hexdigest() == EXPECTED_MANIFEST_SHA256, 'Unreviewed test manifest'
 manifest = json.loads(manifest_bytes)
@@ -46,7 +46,7 @@ for entry in entries:
     data = (root / entry['path']).read_bytes()
     assert len(data) == entry['bytes'], entry['path']
     assert hashlib.sha256(data).hexdigest() == entry['sha256'], entry['path']
-assert sum((root / f).stat().st_size for f in expected_files) == 19249219, 'Reviewed payload byte count changed'
+assert sum((root / f).stat().st_size for f in expected_files) == 19249060, 'Reviewed payload byte count changed'
 assert sum((root / f).stat().st_size for f in expected_files) < 32 * 1024 * 1024
 assert (root / '.nojekyll').read_bytes() == b''
 
@@ -86,7 +86,9 @@ for name in ('index.html', 'game/index.html', 'session-ended.html'):
         assert page.refs == ['game/']
         assert '<details><summary>Privacy &amp; access</summary>' in html
         assert '<details open' not in html
-        for text in ('For school use only', 'Summuition was created by Mr. Situ for our school. Please do not share the game or its link outside of school.', 'No account or email is needed to play. Your settings and recent games may be saved in this browser.', 'Multiplayer games use an online connection. The hosting provider may process connection information. There is no chat or friends feature.', 'Play is available only when enabled by your teacher.'):
+        assert 'For school use only' not in html and 'created by Mr. Situ for our school' not in html
+        assert all(color in html for color in ('#131314', '#1c1c1d', '#273a51', '#c4b797'))
+        for text in ('No account or email is needed to play. Your settings and recent games may be saved in this browser.', 'Multiplayer games use an online connection. The hosting provider may process connection information. There is no chat or friends feature.', 'Play is available when the game host opens a session.'):
             assert text in html
         assert 'Connected school-network TEST' not in html
         assert hashlib.sha256((root / name).read_bytes()).hexdigest() == next(e['sha256'] for e in manifest['hostFiles'] if e['path'] == name)

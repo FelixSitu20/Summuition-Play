@@ -84,8 +84,8 @@
   "hostFiles": [
     {
       "path": "index.html",
-      "sha256": "379a6861a8346f67fdd33c100ba3846c5184881cf4a7292b97942d495773561f",
-      "bytes": 797261
+      "sha256": "c9f1355e40af07b2f01aa624692fd52514b2ddbde9a1b60668dc7d514a61459b",
+      "bytes": 797102
     },
     {
       "path": "session-control.js",
@@ -94,7 +94,7 @@
     },
     {
       "path": "session-ended.html",
-      "sha256": "e30cae17c6c6ea006989ef99359f74ad77b6eaa65edfa27450618cdbcdadfe36",
+      "sha256": "14a91e5d9190dcdf49b4b7b69418ca39a70d44e33c2ab8be3e559ec473dd62ff",
       "bytes": 797426
     },
     {
@@ -121,9 +121,9 @@
     "accessControl": false
   },
   "reviewedHostSha256": {
-    "index.html": "379a6861a8346f67fdd33c100ba3846c5184881cf4a7292b97942d495773561f",
+    "index.html": "c9f1355e40af07b2f01aa624692fd52514b2ddbde9a1b60668dc7d514a61459b",
     "session-control.js": "dcde683415b90718593ce2a90d3d1aadb78bdc81b2d1ee7797421ad401b28d4d",
-    "session-ended.html": "e30cae17c6c6ea006989ef99359f74ad77b6eaa65edfa27450618cdbcdadfe36",
+    "session-ended.html": "14a91e5d9190dcdf49b4b7b69418ca39a70d44e33c2ab8be3e559ec473dd62ff",
     "robots.txt": "a8f31103361fca68bef71fc69cff844b7c23bd3d64d2b872d74690cbda656bfc",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "game/index.html": "48cd2fa2a2629969495dfbc6e0ff61fd6848d3735eb8babccb5e4fc5bab86d43"
